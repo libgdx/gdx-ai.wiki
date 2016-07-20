@@ -26,10 +26,13 @@ These are interesting open-source projects that use gdx-ai.
 
 ### Tutorials
 * [Fighting Kitten](http://fightingkitten.webcindario.com/)
-  - [Artificial Intelligence I – Arrive behavior](http://fightingkitten.webcindario.com/?p=302)
-  - [Artificial Intelligence II – Pursuing behaviorr](http://fightingkitten.webcindario.com/?p=480)
-  - [Artificial Intelligence III – Repulsion behavior](http://fightingkitten.webcindario.com/?p=610)
-  - [Artificial Intelligence IV – Pathfinding](http://fightingkitten.webcindario.com/?p=690)
+  - [Autonomous movement](http://fightingkitten.webcindario.com/?p=846)
+  - [Arrive behavior](http://fightingkitten.webcindario.com/?p=302)
+  - [Pursuing behavior](http://fightingkitten.webcindario.com/?p=480)
+  - [Repulsion behavior](http://fightingkitten.webcindario.com/?p=610)
+  - [Pathfinding](http://fightingkitten.webcindario.com/?p=850)
+  - [Decision making](http://fightingkitten.webcindario.com/?p=848)
+
 
  
 ### Video Tutorials
