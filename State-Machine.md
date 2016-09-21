@@ -126,7 +126,6 @@ public class Troll {
         stateMachine = new DefaultStateMachine<Troll, TrollState>(this, TrollState.SLEEP);
     }
 
-    @Override
     public void update(float delta) {
         stateMachine.update();
     }
