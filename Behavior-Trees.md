@@ -352,7 +352,7 @@ Alternatively, you can use an include decorator to [graft an external sub-tree](
 It's worth noting that the latter is no different than the first solution above. Indeed, at compile-time the include decorator has no child, just like the leaf guard `myLeafGuard`. 
 
 #### Examples
-Here are some example of behavior trees expressed in our text format.
+Here are some examples of behavior trees expressed in our text format.
 
 **Example #1:**
 ````
