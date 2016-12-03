@@ -374,7 +374,7 @@ root
       alwaysFail
         com.badlogic.gdx.ai.tests.btree.dog.RestTask # fully qualified task
     sequence
-      bark times:"uniform,1,3"  # the type of attribute times is a IntegerDistribution 
+      bark times:"uniform,1,3"  # the type of attribute times is an IntegerDistribution 
       walk
       com.badlogic.gdx.ai.tests.btree.dog.BarkTask # fully qualified task
       mark
@@ -387,7 +387,7 @@ And the equivalent tree in a graphical form:
 A more complex behavior tree with guards and subtree references can be found [here](https://github.com/jsjolund/GdxDemo3D/blob/master/android/assets/btrees/dog.btree). That behavior tree models a dog that freely moves all around the garden until the owner calls him to play with the stick.
 
 **Example #3:**
-We have previously mentioned the possibility to use the `?` character in the text format. The question mark is just a syntactic sugar; it gives the user the opportunity to improve readability by making it clear when a leaf task is a condition or an action. For instance, take a look at the tree below.
+We have previously mentioned the possibility to use the `?` character in the text format. The question mark is just syntactic sugar; it gives the user the opportunity to improve readability by making it clear when a leaf task is a condition or an action. For instance, take a look at the tree below.
 ````
 import doorLocked?:"packageName.DoorLockedCondition"
 import unlockDoor:"packageName.UnlockDoorAction"
