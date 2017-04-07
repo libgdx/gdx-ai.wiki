@@ -336,7 +336,7 @@ import myLeafGuard:"my.package.MyLeafGuard"
 
 root 
   (myLeafGuard) myTask arg1:1 arg2:"hello"
- ```
+````
 However, if your guard is a composite task you can't clearly put it on the same line of the guarded task. In such a situation you can use an internal subtree reference like that: 
 ````
 subtree name:"myTreeGuard"
