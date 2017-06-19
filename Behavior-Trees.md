@@ -26,6 +26,7 @@
     - [Examples](#examples)
   * [Behavior Tree Libraries](#behavior-tree-libraries)
   * [Including Subtrees](#including-subtrees)
+  * [Pooling](#pooling)
 - [Conclusions](#conclusions)
 
 # Introduction #
@@ -438,6 +439,22 @@ demand if the rare situation arises. Actually, the lazy include task creates its
 Notice that both eager and lazy inclusion are an anomalous decorator that has no child at the archetype level (usually decorators have exactly one child). Especially, the eager include will never execute since it will be replaced by the grafted sub-tree at clone-time, while the lazy include can execute but its child is created and added the first time it executes.
 
 Please, look into the [IncludeSubtreeTest](https://github.com/libgdx/gdx-ai/blob/master/tests/src/com/badlogic/gdx/ai/tests/btree/tests/IncludeSubtreeTest.java) class for a simple example of lazy and eager inclusion.
+
+## Pooling ##
+
+In some situations you may need to recycle behavior tree objects : instancing a lot of these for short living entities can produce garbage into memory.
+
+Pooling strategy is game specific :
+* Recycling behavior trees is useful when you have a lot of entities with same behavior or complex behavior trees (this will reduce cloning invocations as well).
+* Recycling individual tasks is useful when you have a lot of entities with different behaviors.
+
+Recycling behavior trees (or subtrees) can be done by using a [PooledBehaviorTreeLibrary](http://libgdx.badlogicgames.com/gdx-ai/docs/com/badlogic/gdx/ai/btree/utils/PooledBehaviorTreeLibrary.html). 
+
+Recycling individual tasks can be done by using a [BehaviorTreeLibrary](http://libgdx.badlogicgames.com/gdx-ai/docs/com/badlogic/gdx/ai/btree/utils/BehaviorTreeLibrary.html) **and** by implementing pooling in your [Task Cloner](http://libgdx.badlogicgames.com/gdx-ai/docs/com/badlogic/gdx/ai/btree/TaskCloner.html), see [Object Pooling](https://github.com/libgdx/libgdx/wiki/Memory-management#object-pooling) for further information. The drawback is that you'll have to properly implement the `reset()` method in your leaf tasks (reset the task to its default values).
+
+In both cases, you'll have to call [disposeBehaviorTree](http://libgdx.badlogicgames.com/gdx-ai/docs/com/badlogic/gdx/ai/btree/utils/BehaviorTreeLibrary.html#disposeBehaviorTree-java.lang.String-com.badlogic.gdx.ai.btree.BehaviorTree-) method when you no longer need a behavior tree instance.
+
+
 
 
 # Conclusions #
