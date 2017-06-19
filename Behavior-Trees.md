@@ -128,7 +128,14 @@ There are many more decorators you might want to use when building behavior tree
 
 ### Parallel ###
 A parallel composite task handles "concurrent" behaviors.
-It's a special branch task that starts or resumes all children every single time. The actual behavior of this task depends on its policy:
+It's a special branch task that runs all children when stepped. The actual behavior of this task depends on its orchestrator and policy.
+
+Here are some typical uses of the parallel task:
+- **Non conflicting actions**: the parallel task is most obviously used for sets of actions that can occur at the same time. You might, for example, use parallel to have your character roll into cover while shouting an insult and changing primary weapon. These three actions don't conflict (they wouldn't use the same semaphore, for example), and so you could carry them out simultaneously.
+- <a name="condition-checking"></a>**Condition checking**: one very common use of the parallel task is continually check whether certain conditions are met while carrying out an action. For instance, you can make your character react on event while sleeping or wandering. Using parallel tasks to make sure that conditions hold is an important use-case in behavior trees. With it we can get much of the power of a state machine, and in particular the state machine's ability to switch tasks when important events occur and new opportunities arise. Rather than events triggering transitions between states, we can use sub-trees as states and have them running in parallel with a set of conditions. In the case of a state machine, when the condition is met, the transition is triggered. With a behavior tree the behavior runs as long as the condition is met. This technique works quite well but can quickly become cumbersome even for relatively small trees. It's recommended to use [guards](#guards) and [dynamic guard selectors](#dynamic-guard-selector) instead.
+- **Group behavior**:  we can use parallel to control the behavior of a group of characters, such as a fire team in a military shooter. While each member of the group gets its own behavior tree for its individual actions (shooting, taking cover, reloading, animating, and playing audio, for example), these group actions are contained in parallel tasks within a higher level selector that chooses the group's behavior. If one of the team members can't possibly carry out their role in the strategy, then the parallel will return in failure and the selector will have to choose another option.
+
+#### Policies ####
 - **Sequence policy**: the parallel task fails as soon as one child fails; if all its children succeed, then the parallel task succeeds. This is the most common policy.
 - **Selector policy**: the parallel task succeeds as soon as one child succeeds; if all its children fail, then the parallel task fails.
 
@@ -140,11 +147,12 @@ Regardless of the actual policy, the difference is that both sequence and select
 
 Also, when one of the child tasks ends in failure (sequence policy) or success (selector policy), parallel will terminate all of the other children that are still running, so cleanly exiting those children with a cancelled status. This prevents serious problems that could leave the game inconsistent maybe not freeing resources (such as acquired semaphores, see decorators above). In order for this to work, all the tasks of the behavior tree formalism need to be able to receive a termination request.
 
-Here are some typical uses of the parallel task:
-- **Non conflicting actions**: the parallel task is most obviously used for sets of actions that can occur at the same time. You might, for example, use parallel to have your character roll into cover while shouting an insult and changing primary weapon. These three actions don't conflict (they wouldn't use the same semaphore, for example), and so you could carry them out simultaneously.
-- <a name="condition-checking"></a>**Condition checking**: one very common use of the parallel task is continually check whether certain conditions are met while carrying out an action. For instance, you can make your character react on event while sleeping or wandering. Using parallel tasks to make sure that conditions hold is an important use-case in behavior trees. With it we can get much of the power of a state machine, and in particular the state machine's ability to switch tasks when important events occur and new opportunities arise. Rather than events triggering transitions between states, we can use sub-trees as states and have them running in parallel with a set of conditions. In the case of a state machine, when the condition is met, the transition is triggered. With a behavior tree the behavior runs as long as the condition is met. This technique works quite well but can quickly become cumbersome even for relatively small trees. It's recommended to use [guards](#guards) and [dynamic guard selectors](#dynamic-guard-selector) instead.
-- **Group behavior**:  we can use parallel to control the behavior of a group of characters, such as a fire team in a military shooter. While each member of the group gets its own behavior tree for its individual actions (shooting, taking cover, reloading, animating, and playing audio, for example), these group actions are contained in parallel tasks within a higher level selector that chooses the group's behavior. If one of the team members can't possibly carry out their role in the strategy, then the parallel will return in failure and the selector will have to choose another option.
+#### Orchestrators ####
+The following orchestrators are available:
+- **Resume orchestrator**: the parallel task starts or resumes all children every step
+- **Join orchestrator**: the parallel task will run child tasks until they succeed or fail but will not re-run them until the parallel task has succeeded or failed
 
+The demo ["Predators: Resume vs. Join"](https://github.com/libgdx/gdx-ai/blob/master/tests/src/com/badlogic/gdx/ai/tests/btree/tests/ResumeVsJoinTest.java) visually shows this difference through steering behaviors.
 
 # Formalism Extensions #
 
