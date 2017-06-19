@@ -127,8 +127,7 @@ There are many more decorators you might want to use when building behavior tree
 
 
 ### Parallel ###
-A parallel composite task handles "concurrent" behaviors.
-It's a special branch task that runs all children when stepped. The actual behavior of this task depends on its orchestrator and policy.
+A parallel composite task handles <a name="parallel-concurrent"></a>"concurrent" behaviors. It's a special branch task that runs all children when stepped. As we'll see in a moment, the actual behavior of this task depends on its [orchestrator](#orchestrators) and [policy](#policies).
 
 Here are some typical uses of the parallel task:
 - **Non conflicting actions**: the parallel task is most obviously used for sets of actions that can occur at the same time. You might, for example, use parallel to have your character roll into cover while shouting an insult and changing primary weapon. These three actions don't conflict (they wouldn't use the same semaphore, for example), and so you could carry them out simultaneously.
@@ -139,7 +138,7 @@ Here are some typical uses of the parallel task:
 - **Sequence policy**: the parallel task fails as soon as one child fails; if all its children succeed, then the parallel task succeeds. This is the most common policy.
 - **Selector policy**: the parallel task succeeds as soon as one child succeeds; if all its children fail, then the parallel task fails.
 
-Notice that the above-mentioned word "concurrent" is in quotes for a reason. Some behavior tree implementations provide multi-threading parallel tasks (concurrently executing children at the same time). Our implementation does not use multi-threading at all. Here a parallel task is just a way to conceptually perform several tasks at once. These tasks still run on the same thread one by one following the specified sequence. That sequence should be irrelevant since they will all happen in the same frame, but it is still sometimes important.
+Notice that the above-mentioned word [concurrent](#parallel-concurrent) is in quotes for a reason. Some behavior tree implementations provide multi-threading parallel tasks (concurrently executing children at the same time). Our implementation does not use multi-threading at all. Here a parallel task is just a way to conceptually perform several tasks at once. These tasks still run on the same thread one by one following the specified sequence. That sequence should be irrelevant since they will all happen in the same frame, but it is still sometimes important.
 
 The parallel task with sequence policy acts in a similar way to the sequence task. It has a set of child tasks, and it runs them until one of them fails. At that point, the parallel task as a whole fails. If all of the child tasks complete successfully, the parallel task returns with success. In this way, it looks like the sequence task. Similarly, the parallel task with selector policy acts in a similar way to the selector task.
 
