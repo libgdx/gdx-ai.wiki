@@ -244,6 +244,7 @@ The are a few other non-final non-abstract methods that sub-classes often overri
 - **end()** called when the task is exited through `success()`, `fail()` or `cancel()`. This means that this task's status has just been set to `SUCCEEDED`, `FAILED` or `CANCELLED` respectively.
 - **resetTask()** resets this task to make it restart from scratch on next run. The task is cancelled if it was running. In any case the task status is set to `FRESH`.
 - <a name="clone-task"></a>**cloneTask()** clones this task to a new one. If you don't specify a clone strategy through [TASK_CLONER](https://libgdx.badlogicgames.com/gdx-ai/docs/com/badlogic/gdx/ai/btree/Task.html#TASK_CLONER) the new task is instantiated via reflection and `copyTo()` is invoked. In this case, properly overriding the `copyTo()` method in each task is developer's responsibility. This gives you opportunity to target the GWT back-end. On the other hand, `cloneTask()` will use the non-null `TASK_CLONER` instance and `copyTo()` won't be invoked. For instance, if you don't care about GWT, you can let [Kryo](https://github.com/EsotericSoftware/kryo) make a deep copy for you.
+- **reset()** resets the task to its default values. This method is defined by the super-interface [Poolable](http://libgdx.badlogicgames.com/nightlies/docs/api/com/badlogic/gdx/utils/Pool.Poolable.html). In case you need [pooling](#pooling), properly overriding the `reset()` method in leaf tasks is developer's responsibility.
 
 
 ## Using Data for Inter-Task Communication ##
@@ -450,7 +451,7 @@ Pooling strategy is game specific :
 
 Recycling behavior trees (or subtrees) can be done by using a [PooledBehaviorTreeLibrary](http://libgdx.badlogicgames.com/gdx-ai/docs/com/badlogic/gdx/ai/btree/utils/PooledBehaviorTreeLibrary.html). 
 
-Recycling individual tasks can be done by using a [BehaviorTreeLibrary](http://libgdx.badlogicgames.com/gdx-ai/docs/com/badlogic/gdx/ai/btree/utils/BehaviorTreeLibrary.html) **and** by implementing pooling in your [Task Cloner](http://libgdx.badlogicgames.com/gdx-ai/docs/com/badlogic/gdx/ai/btree/TaskCloner.html), see [Object Pooling](https://github.com/libgdx/libgdx/wiki/Memory-management#object-pooling) for further information. The drawback is that you'll have to properly implement the `reset()` method in your leaf tasks (reset the task to its default values).
+Recycling individual tasks can be done by using a [BehaviorTreeLibrary](http://libgdx.badlogicgames.com/gdx-ai/docs/com/badlogic/gdx/ai/btree/utils/BehaviorTreeLibrary.html) **and** by implementing pooling in your [Task Cloner](http://libgdx.badlogicgames.com/gdx-ai/docs/com/badlogic/gdx/ai/btree/TaskCloner.html), see [Object Pooling](https://github.com/libgdx/libgdx/wiki/Memory-management#object-pooling) for further information. The drawback is that you'll have to properly implement the [reset()](http://libgdx.badlogicgames.com/gdx-ai/docs/com/badlogic/gdx/ai/btree/Task.html#reset--) method in your leaf tasks (reset the task to its default values).
 
 In both cases, you'll have to call [disposeBehaviorTree](http://libgdx.badlogicgames.com/gdx-ai/docs/com/badlogic/gdx/ai/btree/utils/BehaviorTreeLibrary.html#disposeBehaviorTree-java.lang.String-com.badlogic.gdx.ai.btree.BehaviorTree-) method when you no longer need a behavior tree instance.
 
