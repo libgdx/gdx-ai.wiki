@@ -27,7 +27,7 @@ Then you need to add the gdxAI dependency.
 ```
 ### Gradle
 
-Add the Maven repositories to your `gradle.build` file.
+Add the Maven repositories to your `build.gradle` file.
 ```groovy
     repositories {
         maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
@@ -37,7 +37,7 @@ Add the Maven repositories to your `gradle.build` file.
 Add the dependency to the `dependencies` element.
 ```groovy
     dependencies {
-        compile "com.badlogicgames.gdx:gdx-ai:1.8.1"
+        classpath "com.badlogicgames.gdx:gdx-ai:1.8.1"
     }
 ```
 ## Working from sources
@@ -53,7 +53,7 @@ If you want the most bleeding edge version of gdxAI or prefer to make your own m
 
 ## Using gdxAI in a Libgdx project
 
-If you already have a Libgdx project and want to use gdxAI you need to add the appropriate repository to the `gradle.build` file as we saw in the previous section. Additionally, you will need to add the following dependencies to your projects.
+If you already have a Libgdx project and want to use gdxAI you need to add the appropriate repository to the `build.gradle` file as we saw in the previous section. Additionally, you will need to add the following dependencies to your projects.
 ```groovy
 	project(":core") {
 		dependencies {
