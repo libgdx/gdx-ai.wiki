@@ -1,1 +1,0 @@
-[Next](https://github.com/libgdx/gdx-ai/wiki/Useful-Links-and-Resources)
