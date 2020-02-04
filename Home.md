@@ -24,5 +24,5 @@ Thanks to its [Apache 2.0](https://github.com/libgdx/gdx-ai/blob/master/LICENSE)
 
 We're continuously testing and building GdxAI with Jenkins.
 
-[![Build Status](http://144.76.220.132:8080/job/gdx-ai/badge/icon)](http://144.76.220.132:8080/job/gdx-ai/)
+[![Build Status](https://libgdx.badlogicgames.com/jenkins/job/gdx-ai/badge/icon)](https://libgdx.badlogicgames.com/jenkins/job/gdx-ai/)
 
