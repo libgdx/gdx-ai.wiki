@@ -28,5 +28,4 @@ To let you find a path in a graph the API provides the following interfaces:
 
 * The [PathFinder](http://libgdx.badlogicgames.com/gdx-ai/docs/com/badlogic/gdx/ai/pfa/PathFinder.html) interface define methods to find a `GraphPath` from a start node to a goal node in an arbitrary `Graph`. A fully implemented path finder can perform both interruptible (time slicing over multiple frames) and non-interruptible (all in one frame) searches. If a specific path finder is not able to perform one of the two type of search then the corresponding method should throw an `UnsupportedOperationException`. See the [[Scheduling API|Scheduling]] for further information about interruptible tasks.
 
-asdfasdfasdf
 
