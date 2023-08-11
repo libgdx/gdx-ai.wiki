@@ -14,7 +14,7 @@ However, in the present state of the art, the gdxAI framework covers only part o
 
 Throughout this wiki, we will cover the entirety of the gdxAI framework, its fundamentals, the theory behind it and how to design intelligent agents.
 
-This is a manual, for a comprehensive API reference, check the [official javadocs](http://libgdx.badlogicgames.com/gdx-ai/docs/).
+This is a manual, for a comprehensive API reference, check the [official javadocs](https://javadoc.io/doc/com.badlogicgames.gdx).
 
 ## Technical considerations
 
