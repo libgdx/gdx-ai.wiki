@@ -209,6 +209,7 @@ As you can notice from the figure below, everything is a [Task](https://javadoc.
 [LeafTask](https://javadoc.io/doc/com.badlogicgames.gdx/gdx-ai/latest/com/badlogic/gdx/ai/btree/LeafTask.html) is the class that you'll have to extend more often in order to implement your actions and conditions.
 
 ![task class hierarchy](https://cloud.githubusercontent.com/assets/2366334/4607905/d2890894-5265-11e4-901c-ef775c706df5.png)
+*UntilSucceed Class actually called UntilSuccess
 
 ## The Task Superclass ##
 The [Task](https://javadoc.io/doc/com.badlogicgames.gdx/gdx-ai/latest/com/badlogic/gdx/ai/btree/Task.html) class is the abstract base class of all behavior tree tasks.  All tasks have the following properties:
