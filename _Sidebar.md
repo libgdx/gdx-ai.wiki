@@ -13,7 +13,7 @@
   - [[Formation Motion]]
 * [[Pathfinding]]
   - [[Pathfinding API]]
-  - [[A*: A Little Bit of Theory|A*]]
+  - [[A*: A Little Bit of Theory|A-Star]]
   - [[Indexed A*|Indexed A-Star]]
   - [[Hierarchical Pathfinding]]
   - [[Path Smoothing]]
