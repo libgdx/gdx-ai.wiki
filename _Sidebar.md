@@ -14,7 +14,7 @@
 * [[Pathfinding]]
   - [[Pathfinding API]]
   - [[A*: A Little Bit of Theory|A*]]
-  - [[Indexed A*]]
+  - [[Indexed A*|Indexed A-Star]]
   - [[Hierarchical Pathfinding]]
   - [[Path Smoothing]]
 * [[Decision Making]]
